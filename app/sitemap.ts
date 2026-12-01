@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/market-report', priority: 0.9, changeFreq: 'weekly' as const },
   ].map(({ route, priority, changeFreq }) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
     changeFrequency: changeFreq,
     priority,
   }))
