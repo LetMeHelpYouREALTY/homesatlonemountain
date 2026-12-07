@@ -65,7 +65,7 @@ export default function Home() {
                 Why Choose Lone Mountain for Your Next Home?
               </h2>
               <p className="text-lg text-luxury-charcoal leading-relaxed">
-                Lone Mountain is one of Northwest Las Vegas&apos;s most sought-after neighborhoods—mountain views, spacious homes, 
+                Lone Mountain is one of Northwest Las Vegas's most sought-after neighborhoods—mountain views, spacious homes, 
                 nearby public schools, and a strong sense of community. Dr. Jan Duffy has helped hundreds of families find their 
                 perfect Lone Mountain home.
               </p>
@@ -90,7 +90,7 @@ export default function Home() {
                 Lone Mountain at a Glance
               </h2>
               <p className="text-lg text-luxury-charcoal leading-relaxed mb-8 text-center">
-                The Lone Mountain area sits in northwest Las Vegas (ZIP 89129), with mountain views, parks, and
+                The Lone Mountain area sits in northwest Las Vegas (ZIP 89129), with Clark County parks and
                 major roads connecting to the rest of the valley.
               </p>
               <ul className="space-y-4 text-luxury-charcoal leading-relaxed max-w-3xl mx-auto list-disc pl-6">
