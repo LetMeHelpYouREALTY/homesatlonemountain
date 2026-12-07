@@ -82,6 +82,45 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Lone Mountain at a glance */}
+        <section className="py-16 md:py-20 bg-luxury-cream">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold text-luxury-navy mb-6 text-center">
+                Lone Mountain at a Glance
+              </h2>
+              <p className="text-lg text-luxury-charcoal leading-relaxed mb-8 text-center">
+                The Lone Mountain area sits in northwest Las Vegas (ZIP 89129), with mountain views, parks, and
+                major roads connecting to the rest of the valley.
+              </p>
+              <ul className="space-y-4 text-luxury-charcoal leading-relaxed max-w-3xl mx-auto list-disc pl-6">
+                <li>
+                  Lone Mountain Park, a Clark County regional park next to Lone Mountain (89129), with a covered
+                  practice arena, two round riding pens, picnic areas, two pickleball courts, basketball and tennis
+                  courts, playgrounds and trails.
+                </li>
+                <li>
+                  Mountain Crest Park, a Clark County park on N. Durango Dr. with a walking trail, playground, picnic
+                  areas, splash pad and disc golf course.
+                </li>
+                <li>
+                  Main roads around the area include Lone Mountain Rd, Alexander Rd, Jones Blvd, Durango Dr, Cimarron
+                  Rd, Rainbow Blvd and the CC-215 beltway.
+                </li>
+              </ul>
+              <p className="text-center mt-10 text-luxury-charcoal">
+                <Link href="/neighborhood" className="text-luxury-gold font-medium hover:underline">
+                  Lone Mountain neighborhood guide
+                </Link>
+                {' · '}
+                <Link href="/sellers" className="text-luxury-gold font-medium hover:underline">
+                  Selling in Lone Mountain
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
         <MarketStatsSection />
 
         {/* Lone Mountain Neighborhood Links */}
