@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import { SchemaMarkup } from '@/components/SchemaMarkup'
 import { RealScoutWidget } from '@/components/properties/RealScoutWidget'
 import { CalendlyWidget } from '@/components/calendly/CalendlyWidget'
+import { LeadForm } from '@/components/LeadForm'
 import { generateBreadcrumbSchema, generateFaqSchema } from '@/lib/schema'
 import { agentInfo, officeInfo, assetPaths } from '@/lib/site-config'
 
@@ -83,6 +84,10 @@ export default function ContactPage() {
               <div className="mb-8 rounded-lg overflow-hidden border border-luxury-stone">
                 <CalendlyWidget height="650px" />
               </div>
+              <h2 className="text-2xl font-bold text-luxury-navy mb-6">
+                Or Send Dr. Jan a Message
+              </h2>
+              <LeadForm />
             </div>
 
             <div>
@@ -98,7 +103,7 @@ export default function ContactPage() {
                 <p className="text-sm text-luxury-charcoal">REALTOR® | 30+ Years Experience</p>
               </div>
               <h2 className="text-2xl font-bold text-luxury-navy mb-6">
-                Our Office (NAP matches GBP)
+                Our Office
               </h2>
               <div className="space-y-8">
                 <div>

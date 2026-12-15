@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { RealScoutWidget } from '@/components/properties/RealScoutWidget'
 import { SchemaMarkup } from '@/components/SchemaMarkup'
 import { generateBreadcrumbSchema } from '@/lib/schema'
-import { assetPaths } from '@/lib/site-config'
+import { GuideChecklistForm } from '@/components/forms/GuideChecklistForm'
 import { Phone, Search, Home, Key, CheckCircle } from '@/components/ui/Icons'
 
 export const metadata: Metadata = {
@@ -54,7 +54,7 @@ export default function BuyersPage() {
         <div className="bg-luxury-navy text-white rounded-lg p-8 mb-16">
           <h2 className="text-2xl font-bold mb-4">Why Buy in Lone Mountain with Dr. Jan Duffy?</h2>
           <ul className="space-y-2">
-            {['30+ years Lone Mountain and Northwest Las Vegas experience', 'Access to all Lone Mountain MLS listings', 'Expert negotiation for your Lone Mountain purchase', 'Free buyer representation—sellers typically pay commission', 'Neighborhood tours and school information'].map((item) => (
+            {['30+ years Lone Mountain and Northwest Las Vegas experience', 'Access to all Lone Mountain MLS listings', 'Expert negotiation for your Lone Mountain purchase', 'A written buyer agreement explained up front, so you know what you get and what it costs', 'Neighborhood tours and school information'].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-luxury-gold flex-shrink-0" />
                 {item}
@@ -70,25 +70,12 @@ export default function BuyersPage() {
           </a>
         </div>
 
-        <div className="mb-16 p-6 bg-luxury-cream rounded-lg">
-          <h2 className="text-2xl font-bold text-luxury-navy mb-4">Free Buyer&apos;s Guide</h2>
-          <p className="text-luxury-charcoal mb-4">Download our guide: Things to Consider When Buying a Home Winter 2026.</p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href={assetPaths.buyerGuide}
-              download
-              className="inline-flex items-center gap-2 bg-luxury-navy text-white px-6 py-3 rounded-lg font-semibold hover:bg-luxury-navy-light transition-colors"
-            >
-              Download Buyer&apos;s Guide (PDF)
-            </a>
-            <a
-              href={assetPaths.buyerGuideSpanish}
-              download
-              className="inline-flex items-center gap-2 border-2 border-luxury-navy text-luxury-navy px-6 py-3 rounded-lg font-semibold hover:bg-luxury-navy hover:text-white transition-colors"
-            >
-              Descargar Guía en Español
-            </a>
-          </div>
+        <div className="mb-16 p-6 md:p-8 bg-luxury-cream rounded-lg">
+          <h2 className="text-2xl font-bold text-luxury-navy mb-2">Free Lone Mountain Buyer Checklist</h2>
+          <p className="text-luxury-charcoal mb-6">
+            The steps above in a one-page checklist you can print: what to gather for your lender, what to ask about each home, and how to stay safe on closing day.
+          </p>
+          <GuideChecklistForm />
         </div>
 
         <section className="py-12 bg-white rounded-lg shadow-lg">

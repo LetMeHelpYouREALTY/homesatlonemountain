@@ -1,81 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { sendLeadToFub } from '@/lib/fub'
 
-const FUB_API_URL = 'https://api.followupboss.com/v1/events'
-const FUB_API_KEY = process.env.FUB_API_KEY
-
-const EVENT_TYPE_MAP: Record<string, string> = {
+const EVENT_TYPE_MAP: Record<string, 'General Inquiry' | 'Seller Inquiry'> = {
   buying: 'General Inquiry',
   selling: 'Seller Inquiry',
   both: 'General Inquiry',
 }
 
+const FAIL = 'Unable to send your request. Please try again or call 702-500-1955.'
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const {
+    const { name, email, phone, message, propertyInterest = 'both', tags } = body ?? {}
+
+    if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return NextResponse.json({ error: 'Please enter a valid email.' }, { status: 400 })
+    }
+
+    const result = await sendLeadToFub({
       name,
       email,
       phone,
       message,
-      propertyInterest = 'both',
-      source = 'homesatlonemountain.com',
-    } = body
-
-    if (!email) {
-      return NextResponse.json(
-        { error: 'Email is required' },
-        { status: 400 }
-      )
-    }
-
-    const nameParts = (name || '').trim().split(/\s+/)
-    const firstName = nameParts[0] || ''
-    const lastName = nameParts.slice(1).join(' ') || ''
-    const eventType = EVENT_TYPE_MAP[propertyInterest] || 'General Inquiry'
-
-    const payload = {
-      source,
-      type: eventType,
-      person: {
-        firstName: firstName || 'Unknown',
-        lastName: lastName || 'Contact',
-        emails: [{ value: email.trim() }],
-        ...(phone && { phones: [{ value: String(phone).replace(/\D/g, '') }] }),
-      },
-      ...(message && { value: message.trim() }),
-    }
-
-    if (!FUB_API_KEY) {
-      console.warn('FUB_API_KEY not set - logging lead locally:', payload)
-      return NextResponse.json({
-        success: true,
-        message: 'Thank you! Dr. Jan Duffy will contact you shortly.',
-      })
-    }
-
-    const response = await fetch(FUB_API_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${Buffer.from(`${FUB_API_KEY}:`).toString('base64')}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
+      tags,
+      type: EVENT_TYPE_MAP[propertyInterest] || 'General Inquiry',
+      page: request.headers.get('referer') || undefined,
     })
 
-    if (response.status === 204) {
-      return NextResponse.json({
-        success: true,
-        message: 'Thank you! Dr. Jan Duffy will contact you shortly.',
-      })
-    }
-
-    if (!response.ok) {
-      const errText = await response.text()
-      console.error('FUB API error:', response.status, errText)
-      return NextResponse.json(
-        { error: 'Unable to submit your request. Please try again or call 702-500-1955.' },
-        { status: 500 }
-      )
+    if (!result.ok) {
+      return NextResponse.json({ error: FAIL }, { status: result.configured ? 502 : 503 })
     }
 
     return NextResponse.json({
@@ -84,9 +38,6 @@ export async function POST(request: NextRequest) {
     })
   } catch (error) {
     console.error('Lead capture error:', error)
-    return NextResponse.json(
-      { error: 'Something went wrong. Please try again or call 702-500-1955.' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: FAIL }, { status: 500 })
   }
 }

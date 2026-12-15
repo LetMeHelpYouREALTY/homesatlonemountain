@@ -63,7 +63,7 @@ export function LeadForm() {
           phone: formData.phone || undefined,
           message: formData.message || undefined,
           propertyInterest: formData.propertyInterest,
-          source: 'homesatlonemountain.com',
+          tags: ['Contact Form'],
         }),
       })
 
