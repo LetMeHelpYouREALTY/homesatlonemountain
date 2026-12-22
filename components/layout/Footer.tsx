@@ -75,14 +75,9 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 text-luxury-gold flex-shrink-0 mt-0.5" />
-                <a
-                  href={officeInfo.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-luxury-gold transition-colors text-sm"
-                >
+                <span className="text-white/80 text-sm">
                   {officeInfo.address.full}
-                </a>
+                </span>
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 mr-3 text-luxury-gold flex-shrink-0" />

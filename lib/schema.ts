@@ -5,12 +5,10 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.homesatlonemoun
 // Logo path - matches public folder
 const logoPath = '/icons/White Logo Berkshire Hathaway HomeServices Nevada.jpg'
 
-// NAP must match GBP; uses BHHS office address
+// City and state only (street address kept on the office's own site)
 const officeAddress = {
-  streetAddress: '9406 W Lake Mead Blvd, Suite 100',
   addressLocality: 'Las Vegas',
   addressRegion: 'NV',
-  postalCode: '89134',
   addressCountry: 'US'
 }
 

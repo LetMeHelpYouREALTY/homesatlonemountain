@@ -25,13 +25,11 @@ export const agentInfo = {
 
 export const officeInfo = {
   address: {
-    street: '9406 W Lake Mead Blvd, Suite 100',
     city: 'Las Vegas',
     state: 'NV',
-    zip: '89134',
-    full: '9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134',
+    full: 'Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC',
   },
-  googleMapsUrl: 'https://maps.google.com/?q=9406+W+Lake+Mead+Blvd+Suite+100+Las+Vegas+NV+89134',
+  bookCallUrl: 'https://calendly.com/drjanduffy/15min?utm_source=homesatlonemountain&utm_medium=website&utm_campaign=book-a-call',
 };
 
 export const loneMountainStats = {

@@ -108,17 +108,21 @@ export default function ContactPage() {
               <div className="space-y-8">
                 <div>
                   <h3 className="text-lg font-semibold text-luxury-navy mb-2">
-                    Address
+                    Brokerage
                   </h3>
+                  <p className="text-luxury-charcoal">
+                    Berkshire Hathaway HomeServices Nevada Properties
+                    <br />
+                    License S.0197614.LLC
+                  </p>
                   <a
-                    href={officeInfo.googleMapsUrl}
+                    href={officeInfo.bookCallUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-luxury-charcoal hover:text-luxury-gold transition-colors block"
+                    rel="noopener"
+                    className="text-sm text-luxury-charcoal hover:text-luxury-gold transition-colors underline"
                   >
-                    {officeInfo.address.full}
+                    Book a call
                   </a>
-                  <span className="text-sm text-luxury-charcoal/80">(Get directions)</span>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-luxury-navy mb-2">
