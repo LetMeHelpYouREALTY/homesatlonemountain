@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <p className="text-sm text-luxury-charcoal">REALTOR® | 30+ Years Experience</p>
               </div>
               <h2 className="text-2xl font-bold text-luxury-navy mb-6">
-                Our Office
+                How to Reach Dr. Jan
               </h2>
               <div className="space-y-8">
                 <div>
