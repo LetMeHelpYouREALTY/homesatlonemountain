@@ -10,29 +10,8 @@ export interface Review {
   text: string
 }
 
-export const loneMountainReviews: Review[] = [
-  {
-    id: 1,
-    name: 'The Smith Family',
-    location: 'Lone Mountain, Las Vegas',
-    rating: 5,
-    text: 'Dr. Duffy made our Lone Mountain home purchase a breeze. Her expertise and care are unmatched!',
-  },
-  {
-    id: 2,
-    name: 'M. Johnson',
-    location: 'Northwest Las Vegas',
-    rating: 5,
-    text: "We sold above asking thanks to Jan's strategy and local Lone Mountain knowledge.",
-  },
-  {
-    id: 3,
-    name: 'The Martinez Family',
-    location: 'Lone Mountain',
-    rating: 5,
-    text: 'Found our dream home in Lone Mountain. Dr. Jan Duffy guided us every step of the way.',
-  },
-]
+// Emptied Dec 31, 2026: these quotes could not be confirmed as real clients.
+export const loneMountainReviews: Review[] = []
 
 interface ReviewsSectionProps {
   reviews?: Review[]
@@ -44,7 +23,7 @@ interface ReviewsSectionProps {
 export function ReviewsSection({
   reviews = loneMountainReviews,
   title = 'Lone Mountain Client Reviews',
-  subtitle = 'What clients say about buying and selling homes in Lone Mountain with Dr. Jan Duffy',
+  subtitle = 'Read client reviews of Dr. Jan Duffy on Realtor.com',
   googleReviewsUrl = 'https://search.google.com/local/writereview?placeid=ChIJ7XLw8ta5yIARjTZPjgHJWVQ',
 }: ReviewsSectionProps) {
   return (
@@ -71,6 +50,13 @@ export function ReviewsSection({
           </div>
         </div>
 
+        {reviews.length === 0 ? (
+          <p className="text-center text-lg text-luxury-charcoal">
+            <a href="https://www.realtor.com/realestateagents/63340593275bf055fedf5ff1" target="_blank" rel="noopener noreferrer" className="font-semibold text-luxury-navy underline">
+              Read Dr. Jan&apos;s client reviews on Realtor.com (4.9 from 51 reviews, December 2026)
+            </a>
+          </p>
+        ) : null}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {reviews.map((review) => (
             <div
